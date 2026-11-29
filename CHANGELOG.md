@@ -1,3 +1,6 @@
+## v1602
+- **RaceResult: „10-Kilometer-…“ wird wieder 10 km.** Ausgeschriebene Einheiten („Kilometer“, „Meter“) im Wettbewerbsnamen wurden nicht als Distanz erkannt; dann entschied allein das Wort „Kilometer“, und eine Disziplin wie „11 Kilometer“ gewann (z. B. TUSEM Blumensaat-Lauf: „10-Kilometer-Straßenlauf“ → „11 Kilometer“). Jetzt wird „10 Kilometer“ wie „10 km“ gelesen.
+
 ## v1601
 - **Jahresübersicht: Filter stehen in der URL.** Jahr, Ereignistypen, „Titel & Podestplätze“, „Nur Favoriten“ und die Ansicht werden in den Link geschrieben (z. B. `#jahr/2026/typen=gesamt,ak&podest=0&fav=1&ansicht=athlet`). Ein geteilter Link zeigt beim Empfänger dieselbe Ansicht, unabhängig von dessen gespeicherten Einstellungen. Nebenbei: Ein Direktlink `#jahr/2026` übernimmt jetzt wieder die eigenen gespeicherten Filter (vorher wurden sie beim Seitenaufruf überlesen).
 

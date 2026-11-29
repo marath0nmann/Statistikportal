@@ -7305,7 +7305,12 @@ function rrBestDisz(rrName, diszList, preferNames) {
     .replace(/\s+/g, ' ').trim();
 
   // Zahl + Einheit extrahieren und in Meter normalisieren
-  var qNorm = q.replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2') // 5.000 → 5000
+  // Ausgeschriebene Einheiten: "10 Kilometer" → "10 km", "400 Meter" → "400 m"
+  // (sonst kein Zahlentreffer → reiner Worttreffer "kilometer" → "11 Kilometer")
+  function _einheitKurz(s) {
+    return s.replace(/(\d)\s*kilometern?\b/gi, '$1 km').replace(/(\d)\s*metern?\b/gi, '$1 m');
+  }
+  var qNorm = _einheitKurz(q).replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2') // 5.000 → 5000
                .replace(/\b(\d+)er\b/g, '$1 km'); // "5er" → "5 km", "10er" → "10 km"
   var numMatch = qNorm.match(/(\d+[,.]?\d*)\s*(km|m\b)/);
   var numKey = ''; var numMeters = null;
@@ -7320,7 +7325,7 @@ function rrBestDisz(rrName, diszList, preferNames) {
 
   // Hilfsfunktion: Meterzahl aus Disziplin-String extrahieren
   function diszToMeters(s) {
-    var m = s.replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2').match(/(\d+[,.]?\d*)\s*(km|m\b)/);
+    var m = _einheitKurz(s).replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2').match(/(\d+[,.]?\d*)\s*(km|m\b)/);
     if (!m) return null;
     var v = parseFloat(m[1].replace(',','.'));
     return m[2] === 'km' ? v * 1000 : v;
